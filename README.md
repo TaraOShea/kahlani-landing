@@ -16,7 +16,7 @@ moving chain pattern, KAHLANI + You Instagram strip, footer with FAQ / Privacy /
 
 ## Still to do
 - FAQ / Privacy Policy / Terms text (placeholders in the side panels)
-- Cardinal Classic Short font file (currently falls back to Georgia)
+- Script font: design uses Old Fashion Script (Monotype, paid webfont licence); Monsieur La Doulaise stands in
 
 ## Local preview
 `python3 -m http.server 8000` → http://localhost:8000

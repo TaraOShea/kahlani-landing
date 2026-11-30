@@ -6,47 +6,52 @@
 <title>KAHLANI — Coming soon</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet" />
 <style>
   /* ---- CONFIG: edit these two ---- */
   :root { --maroon:#5a1414; --red:#ea2b22; --grey:#3f3f3f; --mid:#828282; --cream:#f4f2ee; }
 
   * { margin:0; box-sizing:border-box; }
+  html, body { overflow-x:hidden; } /* off-screen side panels must not widen the page on phones */
   body { font-family:'IBM Plex Mono', monospace; background:var(--maroon); }
-  .serif { font-family:'Cardinal Classic Short', Georgia, 'Times New Roman', serif; }
+  .serif { font-family:'Cardo', Georgia, 'Times New Roman', serif; }
 
   .hero {
     position:relative; min-height:100vh; display:flex; flex-direction:column;
     background:var(--maroon) url('hero.jpg') center/cover no-repeat;
   }
-  .logo { display:block; margin:48px auto 0; height:28px; }
+  /* bottom fade so the countdown reads on the photo */
+  .hero::after { content:''; position:absolute; inset:auto 0 0; height:45%; background:linear-gradient(to bottom, transparent, rgba(0,0,0,.55)); pointer-events:none; }
+  .logo, .bottom { position:relative; z-index:1; }
+  .logo { display:block; margin:48px auto 0; width:220px; height:auto; }
   .bottom { margin-top:auto; padding:0 40px 64px; }
   .label { color:rgba(255,255,255,.9); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
-  #count { color:#fff; font-size:min(12vw,64px); letter-spacing:.04em; margin-top:10px; }
+  #count { color:#fff; font-size:72px; letter-spacing:.04em; margin-top:10px; }
   .signup-link {
     display:inline-block; margin-top:14px; color:#fff; font-size:14px;
-    letter-spacing:.2em; text-transform:uppercase; text-decoration:underline; text-underline-offset:5px;
+    letter-spacing:.2em; text-decoration:underline; text-underline-offset:5px;
   }
 
   /* popup */
   .overlay { position:fixed; inset:0; background:var(--maroon); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
   .overlay:target, .overlay.keep { display:flex; }
   #lake { position:absolute; inset:0; width:100%; height:100%; }
-  .card { position:relative; z-index:1; width:100%; max-width:520px; background:rgba(250,249,247,.9); border-radius:16px; padding:56px 64px; text-align:center; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+  .card { position:relative; z-index:1; width:100%; max-width:500px; background:rgba(250,249,247,.9); border-radius:16px; padding:36px 60px 24px; text-align:center; box-shadow:0 30px 80px rgba(0,0,0,.4); }
   .card h1 { font-weight:400; font-size:30px; color:var(--grey); }
-  .card .line { margin-top:16px; color:var(--mid); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
-  .card .blurb { margin-top:16px; color:var(--grey); font-size:11px; line-height:1.7; }
-  .card form { margin-top:20px; display:flex; flex-direction:column; gap:12px; text-align:left; }
+  .card .line { margin-top:16px; color:var(--mid); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+  .card .blurb { margin-top:16px; color:var(--grey); font-size:13px; line-height:1.7; }
+  .card form { margin-top:20px; display:flex; flex-direction:column; gap:4px; text-align:left; }
   .card input {
     border:1px solid rgba(63,63,63,.2); background:#fff; padding:12px 16px;
     font:11px 'IBM Plex Mono', monospace; letter-spacing:.15em; text-transform:uppercase; color:var(--grey);
   }
   .card input:focus { outline:none; border-color:rgba(63,63,63,.5); }
   .card button {
-    margin-top:4px; background:#000; color:#fff; border:0; padding:14px;
+    margin-top:12px; background:#000; color:#fff; border:0; padding:14px; /* 4px gap + 12px = 16px above */
     font:11px 'IBM Plex Mono', monospace; letter-spacing:.2em; text-transform:uppercase; cursor:pointer;
   }
   .card button:hover { opacity:.85; }
+  .consents { display:flex; flex-direction:column; gap:8px; padding:8px 0; }
   .consent { display:flex; gap:10px; align-items:flex-start; color:var(--mid); font-size:9px; line-height:1.6; letter-spacing:.04em; }
   .card .consent input { flex:none; width:14px; height:14px; margin:1px 0 0; padding:0; accent-color:#000; }
   .consent a { color:inherit; }
@@ -55,37 +60,39 @@
   .mc-name { margin:28px 0 8px; font:64px/1.1 'Monsieur La Doulaise', cursive; color:var(--maroon); }
   .done-msg .blurb, .done-msg .btn { margin-top:28px; }
   .done-msg .btn + .line { margin-top:22px; }
-  .mc-error { color:var(--red); font-size:10px; line-height:1.6; min-height:1em; }
+  .mc-error { color:var(--red); font-size:10px; line-height:1.6; }
+  .mc-error:empty { display:none; }
   .card .btn { display:block; margin-top:22px; background:#000; color:#fff; padding:14px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; }
   .card .btn:hover, .card button:disabled { opacity:.85; }
   .close { position:absolute; top:10px; right:16px; color:var(--mid); font-size:20px; text-decoration:none; }
   .close:hover { color:var(--red); }
-  .legal { margin-top:30px; display:flex; gap:12px; justify-content:center; color:var(--mid); font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+  .legal { margin-top:16px; display:flex; gap:12px; justify-content:center; color:var(--mid); font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
   .legal a { color:inherit; text-decoration:none; }
   .legal a:hover { color:var(--red); }
   /* footer */
-  footer { background:#fff; color:var(--grey); padding:56px 40px 32px; }
+  footer { background:#fff; color:var(--grey); padding:48px 16px 24px; }
   .foot { display:flex; flex-wrap:wrap; gap:48px 96px; }
-  .foot .brand { font-size:32px; font-weight:400; min-width:min(25vw,320px); }
-  .foot h2 { font:400 13px 'Cardinal Classic Short', Georgia, serif; color:var(--mid); margin-bottom:14px; }
+  .foot .brand { width:250px; height:auto; align-self:flex-start; filter:brightness(0); margin-right:max(0px, calc(min(25vw,320px) - 250px)); } /* off-white logo turned black */
+  .foot h2 { font:400 13px 'Cardo', Georgia, serif; color:var(--mid); margin-bottom:14px; }
   .foot ul { list-style:none; padding:0; }
   .foot li { margin-top:6px; }
   footer a { color:var(--grey); font-size:9px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
   footer a:hover { color:var(--red); }
   .foot-legal { margin-top:56px; display:flex; gap:12px; justify-content:flex-end; color:var(--mid); font-size:9px; }
   /* KAHLANI + you (instagram) */
-  .ig { background:#7d4f55; color:#fff; padding:20px 0 16px; }
-  .ig-head { display:flex; justify-content:space-between; align-items:center; padding:0 40px 16px; }
-  .ig-head p { font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+  .ig { background:#7d4f55; color:#fff; padding:20px 16px 16px; }
+  .ig-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; }
+  .ig-head p { font-size:24px; letter-spacing:.2em; text-transform:uppercase; }
   .pill { color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; background:rgba(255,255,255,.2); padding:7px 16px; border-radius:99px; }
   .pill:hover { background:rgba(255,255,255,.35); }
   .ig-feed { display:flex; gap:0; overflow-x:auto; scrollbar-width:none; min-height:200px; }
   .ig-feed a { flex:0 0 min(22vw,320px); aspect-ratio:4/5; }
   .ig-feed img { width:100%; height:100%; object-fit:cover; display:block; }
   .ig-feed a:hover img { opacity:.85; }
-  @media (max-width:560px) { .card { padding:44px 28px; } }
+  @media (max-width:560px) { .card { padding:36px 20px 24px; } #count { font-size:40px; } .logo { width:120px; } .bottom { padding:0 16px 32px; } .label { font-size:10px; } footer { padding:48px 16px 24px; } .foot .brand { margin:0 auto; } .foot-legal { justify-content:center; } }
   @media (max-width:700px) { .ig-feed a { flex-basis:45vw; } }
-  .ig-handle { display:inline-block; margin:14px 40px 0; color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
+  .ig-handle img { width:14px; height:14px; }
+  .ig-handle { display:inline-flex; align-items:center; gap:8px; margin-top:14px; color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
   /* slide-out panels: FAQ / Privacy / Terms */
   .drawer { position:fixed; top:0; right:0; height:100%; width:min(440px,100%); background:#fff; color:var(--grey); padding:56px 40px 40px; overflow-y:auto; z-index:60; box-shadow:-20px 0 60px rgba(0,0,0,.25); transform:translateX(100%); visibility:hidden; transition:transform .4s ease, visibility .4s; }
   .drawer:target { transform:none; visibility:visible; }
@@ -113,12 +120,12 @@
       <a class="pill" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Join the culture</a>
     </div>
     <div class="ig-feed" id="ig-feed"></div>
-    <a class="ig-handle" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">✦ @kahlani.kits ✦</a>
+    <a class="ig-handle" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener"><img src="icon.svg" alt="" />@kahlani.kits<img src="icon.svg" alt="" /></a>
   </section>
 
   <footer>
     <div class="foot">
-      <p class="brand serif">KAHLANI</p>
+      <img class="brand" src="KAHLANI-logotype_off-white.svg" alt="KAHLANI" />
       <nav aria-label="Company">
         <h2>Company</h2>
         <ul>
@@ -153,14 +160,16 @@
           <input type="text" name="b_84bf0e3d0f73ced64d6682200_1364f9eba8" tabindex="-1" value="" />
         </div>
         <!-- Mailchimp GDPR marketing permissions: gdpr[44599] = Email, gdpr[44600] = SMS -->
-        <label class="consent">
-          <input type="checkbox" name="gdpr[44599]" value="Y" required />
-          <span>I agree to receive emails from KAHLANI about our launch and pre-orders. You can unsubscribe at any time. See our <a href="#privacy">Privacy Policy</a>.</span>
-        </label>
-        <label class="consent">
-          <input type="checkbox" name="gdpr[44600]" value="Y" />
-          <span>I&rsquo;d also like to receive text messages (optional). Reply STOP to opt out at any time.</span>
-        </label>
+        <div class="consents">
+          <label class="consent">
+            <input type="checkbox" name="gdpr[44599]" value="Y" required />
+            <span>I agree to receive emails from KAHLANI about our launch and pre-orders. You can unsubscribe at any time. See our <a href="#privacy">Privacy Policy</a>.</span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="gdpr[44600]" value="Y" />
+            <span>I&rsquo;d also like to receive text messages (optional). Reply STOP to opt out at any time.</span>
+          </label>
+        </div>
         <button type="submit">Join the list</button>
         <p class="mc-error" id="mc-error" role="alert"></p>
       </form>
