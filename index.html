@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KAHLANI — Coming soon</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet" />
+<style>
+  /* ---- CONFIG: edit these two ---- */
+  :root { --maroon:#5a1414; --red:#ea2b22; --grey:#3f3f3f; --mid:#828282; --cream:#f4f2ee; }
+
+  * { margin:0; box-sizing:border-box; }
+  body { font-family:'IBM Plex Mono', monospace; background:var(--maroon); }
+  .serif { font-family:'Cardinal Classic Short', Georgia, 'Times New Roman', serif; }
+
+  .hero {
+    position:relative; min-height:100vh; display:flex; flex-direction:column;
+    background:var(--maroon) url('hero.jpg') center/cover no-repeat;
+  }
+  .logo { display:block; margin:48px auto 0; height:28px; }
+  .bottom { margin-top:auto; padding:0 40px 64px; }
+  .label { color:rgba(255,255,255,.9); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+  #count { color:#fff; font-size:min(12vw,64px); letter-spacing:.04em; margin-top:10px; }
+  .signup-link {
+    display:inline-block; margin-top:14px; color:#fff; font-size:14px;
+    letter-spacing:.2em; text-transform:uppercase; text-decoration:underline; text-underline-offset:5px;
+  }
+
+  /* popup */
+  .overlay { position:fixed; inset:0; background:var(--maroon); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
+  .overlay:target, .overlay.keep { display:flex; }
+  #lake { position:absolute; inset:0; width:100%; height:100%; }
+  .card { position:relative; z-index:1; width:100%; max-width:520px; background:rgba(250,249,247,.9); border-radius:16px; padding:56px 64px; text-align:center; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+  .card h1 { font-weight:400; font-size:30px; color:var(--grey); }
+  .card .line { margin-top:16px; color:var(--mid); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .card .blurb { margin-top:16px; color:var(--grey); font-size:11px; line-height:1.7; }
+  .card form { margin-top:20px; display:flex; flex-direction:column; gap:12px; text-align:left; }
+  .card input {
+    border:1px solid rgba(63,63,63,.2); background:#fff; padding:12px 16px;
+    font:11px 'IBM Plex Mono', monospace; letter-spacing:.15em; text-transform:uppercase; color:var(--grey);
+  }
+  .card input:focus { outline:none; border-color:rgba(63,63,63,.5); }
+  .card button {
+    margin-top:4px; background:#000; color:#fff; border:0; padding:14px;
+    font:11px 'IBM Plex Mono', monospace; letter-spacing:.2em; text-transform:uppercase; cursor:pointer;
+  }
+  .card button:hover { opacity:.85; }
+  .consent { display:flex; gap:10px; align-items:flex-start; color:var(--mid); font-size:9px; line-height:1.6; letter-spacing:.04em; }
+  .card .consent input { flex:none; width:14px; height:14px; margin:1px 0 0; padding:0; accent-color:#000; }
+  .consent a { color:inherit; }
+  .card .done-msg, .card.done .form-step { display:none; }
+  .card.done .done-msg { display:block; }
+  .mc-name { margin:28px 0 8px; font:64px/1.1 'Monsieur La Doulaise', cursive; color:var(--maroon); }
+  .done-msg .blurb, .done-msg .btn { margin-top:28px; }
+  .done-msg .btn + .line { margin-top:22px; }
+  .mc-error { color:var(--red); font-size:10px; line-height:1.6; min-height:1em; }
+  .card .btn { display:block; margin-top:22px; background:#000; color:#fff; padding:14px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; }
+  .card .btn:hover, .card button:disabled { opacity:.85; }
+  .close { position:absolute; top:10px; right:16px; color:var(--mid); font-size:20px; text-decoration:none; }
+  .close:hover { color:var(--red); }
+  .legal { margin-top:30px; display:flex; gap:12px; justify-content:center; color:var(--mid); font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+  .legal a { color:inherit; text-decoration:none; }
+  .legal a:hover { color:var(--red); }
+  /* footer */
+  footer { background:#fff; color:var(--grey); padding:56px 40px 32px; }
+  .foot { display:flex; flex-wrap:wrap; gap:48px 96px; }
+  .foot .brand { font-size:32px; font-weight:400; min-width:min(25vw,320px); }
+  .foot h2 { font:400 13px 'Cardinal Classic Short', Georgia, serif; color:var(--mid); margin-bottom:14px; }
+  .foot ul { list-style:none; padding:0; }
+  .foot li { margin-top:6px; }
+  footer a { color:var(--grey); font-size:9px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+  footer a:hover { color:var(--red); }
+  .foot-legal { margin-top:56px; display:flex; gap:12px; justify-content:flex-end; color:var(--mid); font-size:9px; }
+  /* KAHLANI + you (instagram) */
+  .ig { background:#7d4f55; color:#fff; padding:20px 0 16px; }
+  .ig-head { display:flex; justify-content:space-between; align-items:center; padding:0 40px 16px; }
+  .ig-head p { font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+  .pill { color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; background:rgba(255,255,255,.2); padding:7px 16px; border-radius:99px; }
+  .pill:hover { background:rgba(255,255,255,.35); }
+  .ig-feed { display:flex; gap:0; overflow-x:auto; scrollbar-width:none; min-height:200px; }
+  .ig-feed a { flex:0 0 min(22vw,320px); aspect-ratio:4/5; }
+  .ig-feed img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ig-feed a:hover img { opacity:.85; }
+  @media (max-width:560px) { .card { padding:44px 28px; } }
+  @media (max-width:700px) { .ig-feed a { flex-basis:45vw; } }
+  .ig-handle { display:inline-block; margin:14px 40px 0; color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
+  /* slide-out panels: FAQ / Privacy / Terms */
+  .drawer { position:fixed; top:0; right:0; height:100%; width:min(440px,100%); background:#fff; color:var(--grey); padding:56px 40px 40px; overflow-y:auto; z-index:60; box-shadow:-20px 0 60px rgba(0,0,0,.25); transform:translateX(100%); visibility:hidden; transition:transform .4s ease, visibility .4s; }
+  .drawer:target { transform:none; visibility:visible; }
+  .drawer h2 { font-weight:400; font-size:28px; }
+  .drawer h3 { margin-top:28px; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; }
+  .drawer p { margin-top:12px; font-size:11px; line-height:1.8; }
+  .scrim { position:fixed; inset:0; z-index:59; display:none; background:rgba(0,0,0,.25); }
+  body:has(.drawer:target) .scrim { display:block; }
+  @media (prefers-reduced-motion: reduce) { .drawer { transition:none; } }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <img class="logo" src="KAHLANI-logotype_off-white.svg" alt="KAHLANI" />
+    <div class="bottom">
+      <p class="label">Days · Hrs · Min · Sec until pre-orders open</p>
+      <p id="count" class="serif">00:00:00:00</p>
+      <a class="signup-link" href="#signup">Sign up</a>
+    </div>
+  </section>
+
+  <section class="ig">
+    <div class="ig-head">
+      <p>KAHLANI + You</p>
+      <a class="pill" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Join the culture</a>
+    </div>
+    <div class="ig-feed" id="ig-feed"></div>
+    <a class="ig-handle" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">✦ @kahlani.kits ✦</a>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <p class="brand serif">KAHLANI</p>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <a href="#faq">FAQ</a><span>|</span><a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="signup">
+    <canvas id="lake" aria-hidden="true"></canvas>
+    <div class="card">
+      <a class="close" href="#" aria-label="Close">×</a>
+      <div class="form-step">
+      <h1 class="serif">Coming soon</h1>
+      <p class="line">Pre-orders open 1 February, 10am GMT.</p>
+      <p class="blurb">Join the list for exclusive early access to our first release.</p>
+
+      <!-- Mailchimp: sent in the background by the script at the bottom, so visitors stay on the page -->
+      <form action="https://gmail.us3.list-manage.com/subscribe/post?u=84bf0e3d0f73ced64d6682200&amp;id=1364f9eba8&amp;f_id=00fcf9e0f0" method="post" target="_blank" novalidate>
+        <input type="text" name="FNAME" required placeholder="NAME" />
+        <input type="email" name="EMAIL" required placeholder="EMAIL ADDRESS" />
+        <input type="tel" name="PHONE" placeholder="PHONE NUMBER (OPTIONAL)" />
+        <!-- honeypot: bots fill it, Mailchimp ignores the submission -->
+        <div style="position:absolute;left:-5000px" aria-hidden="true">
+          <input type="text" name="b_84bf0e3d0f73ced64d6682200_1364f9eba8" tabindex="-1" value="" />
+        </div>
+        <!-- Mailchimp GDPR marketing permissions: gdpr[44599] = Email, gdpr[44600] = SMS -->
+        <label class="consent">
+          <input type="checkbox" name="gdpr[44599]" value="Y" required />
+          <span>I agree to receive emails from KAHLANI about our launch and pre-orders. You can unsubscribe at any time. See our <a href="#privacy">Privacy Policy</a>.</span>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="gdpr[44600]" value="Y" />
+          <span>I&rsquo;d also like to receive text messages (optional). Reply STOP to opt out at any time.</span>
+        </label>
+        <button type="submit">Join the list</button>
+        <p class="mc-error" id="mc-error" role="alert"></p>
+      </form>
+      </div>
+
+      <div class="done-msg" aria-live="polite">
+        <h1 class="serif">You&rsquo;re on the list</h1>
+        <p class="line">Pre-orders open 1 February, 10am GMT.</p>
+        <p class="mc-name" id="mc-name"></p>
+        <p class="blurb">We&rsquo;ll email you before our first release, with pre-order details first if you asked for them.</p>
+        <a class="btn" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Follow us on @kahlani.kits</a>
+        <p class="line">Rethinking the tools of our trade.</p>
+      </div>
+
+      <div class="legal">
+        <a href="#faq">FAQ</a><span>|</span><a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="scrim" href="#" aria-hidden="true" tabindex="-1"></a>
+  <aside class="drawer" id="faq" aria-label="FAQ">
+    <a class="close" href="#" aria-label="Close">×</a>
+    <h2 class="serif">FAQ</h2>
+    <h3>[Question]</h3>
+    <p>[Answer]</p>
+    <h3>[Question]</h3>
+    <p>[Answer]</p>
+  </aside>
+  <aside class="drawer" id="privacy" aria-label="Privacy Policy">
+    <a class="close" href="#" aria-label="Close">×</a>
+    <h2 class="serif">Privacy Policy</h2>
+    <p>[Paste text here]</p>
+  </aside>
+  <aside class="drawer" id="terms" aria-label="Terms &amp; Conditions">
+    <a class="close" href="#" aria-label="Close">×</a>
+    <h2 class="serif">Terms &amp; Conditions</h2>
+    <p>[Paste text here]</p>
+  </aside>
+
+<script src="kitslake.js"></script>
+<script>
+  // chain pattern behind the popup: runs only while the popup is open
+  // popup stays open under a FAQ/Privacy/Terms panel opened from it, and comes back when the panel closes
+  var lake, prev = '', overlay = document.getElementById('signup'), DRAWER = /^#(faq|privacy|terms)$/;
+  function syncLake(){
+    var h = location.hash;
+    if (h === '#signup') overlay.classList.add('keep');
+    else if (!DRAWER.test(h)) {
+      if (DRAWER.test(prev) && overlay.classList.contains('keep')) { prev = h; location.replace('#signup'); return; }
+      overlay.classList.remove('keep');
+    }
+    prev = h;
+    var open = overlay.classList.contains('keep');
+    if (open && !lake) lake = new KitsLake(document.getElementById('lake'), { fg:'#000', bg:'#5A1414', reach:'cursor', amount:2.3, links:'fine' });
+    if (!open && lake) { lake.destroy(); lake = null; }
+  }
+  addEventListener('hashchange', syncLake); syncLake();
+
+  // ---- CONFIG: Instagram feed (Behold.so → your feed → JSON feed URL, looks like https://feeds.behold.so/XXXX) ----
+  var FEED_URL = 'FEED_URL';
+  if (FEED_URL.indexOf('https://') === 0) fetch(FEED_URL).then(function(r){ return r.json(); }).then(function(data){
+    var box = document.getElementById('ig-feed');
+    (data.posts || data).slice(0, 8).forEach(function(p){
+      var src = p.sizes && p.sizes.medium ? p.sizes.medium.mediaUrl : (p.mediaType === 'VIDEO' ? p.thumbnailUrl : p.mediaUrl);
+      if (!src) return;
+      var a = document.createElement('a'), img = document.createElement('img');
+      a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
+      img.src = src; img.loading = 'lazy'; img.alt = (p.caption || 'KAHLANI on Instagram').slice(0, 120);
+      a.appendChild(img); box.appendChild(a);
+    });
+  }).catch(function(){});
+
+  // Mailchimp sign-up without leaving the page (their JSONP endpoint: /post-json?…&c=callback)
+  var form = document.querySelector('#signup form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var btn = form.querySelector('button'), err = document.getElementById('mc-error');
+    var cb = 'mc' + Date.now(), s = document.createElement('script');
+    function done(){ delete window[cb]; s.remove(); btn.disabled = false; }
+    btn.disabled = true; err.textContent = '';
+    window[cb] = function(r){
+      done();
+      if (r.result === 'success') {
+        document.getElementById('mc-name').textContent = form.FNAME.value.trim().toLowerCase().replace(/(^|[\s'-])\S/g, function(m){ return m.toUpperCase(); }); // jane o'neil → Jane O'Neil
+        form.closest('.card').classList.add('done');
+      } else err.textContent = String(r.msg).replace(/<[^>]*>/g, '').replace(/^\d+ - /, '');
+    };
+    s.onerror = function(){ done(); err.textContent = 'Something went wrong, please try again.'; };
+    s.src = form.action.replace('/post?', '/post-json?') + '&' + new URLSearchParams(new FormData(form)) + '&c=' + cb;
+    document.body.appendChild(s);
+  });
+
+  // ---- CONFIG: launch date (GMT) ----
+  var LAUNCH = '2027-02-01T10:00:00Z';
+
+  var el = document.getElementById('count');
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var d = Math.max(0, new Date(LAUNCH) - Date.now()), s = Math.floor(d/1000);
+    el.textContent = [pad(Math.floor(s/86400)), pad(Math.floor(s%86400/3600)), pad(Math.floor(s%3600/60)), pad(s%60)].join(':');
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
