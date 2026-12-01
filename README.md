@@ -1,7 +1,7 @@
 # KAHLANI — pre-launch landing (static)
 
 One static page, no build step: hero + countdown, Mailchimp sign-up popup over the
-moving chain pattern, KAHLANI + You Instagram strip, footer with FAQ / Privacy / Terms panels.
+moving chain pattern, KAHLANI + You Instagram strip, footer with Privacy / Terms panels.
 
 ## Files
 - `index.html` — the whole page (styles + scripts inline)

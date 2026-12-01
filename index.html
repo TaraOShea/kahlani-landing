@@ -102,33 +102,34 @@
   .pill { color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; background:rgba(255,255,255,.2); padding:7px 16px; border-radius:99px; }
   .pill:hover { background:rgba(255,255,255,.35); }
   .ig-feed { display:flex; gap:0; overflow-x:auto; scrollbar-width:none; min-height:200px; }
-  .ig-feed a { flex:0 0 min(22vw,320px); aspect-ratio:4/5; }
+  .ig-feed a { flex:0 0 min(22vw,320px); aspect-ratio:1; } /* square on desktop, 4:5 on phones (Figma) */
   .ig-feed img { width:100%; height:100%; object-fit:cover; display:block; }
   .ig-feed a:hover img { opacity:.85; }
   @media (max-width:560px) { .card { padding:36px 20px 24px; } #count { font-size:40px; } .logo { width:120px; } .bottom { padding:0 16px 32px; } .label { font-size:10px; } footer { padding:48px 16px 24px; } .foot .brand { margin:0 auto; } .foot-legal { justify-content:center; } .ig-head p { font-size:10px; } .nav-mark { width:120px; } }
   @media (max-width:700px) { .ig-feed a { flex-basis:45vw; } }
   .ig-handle img { width:14px; height:14px; }
   .ig-handle { display:inline-flex; align-items:center; gap:8px; margin-top:14px; color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
-  /* slide-out panels: FAQ / Privacy / Terms */
+  /* slide-out panels: Privacy / Terms */
   .drawer { position:fixed; top:0; right:0; height:100%; width:min(440px,100%); background:#fff; color:var(--grey); padding:56px 40px 40px; overflow-y:auto; z-index:60; box-shadow:-20px 0 60px rgba(0,0,0,.25); transform:translateX(100%); visibility:hidden; transition:transform .4s ease, visibility .4s; }
   .drawer:target { transform:none; visibility:visible; }
   .drawer h2 { font-weight:400; font-size:28px; }
   .drawer h3 { margin-top:28px; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; }
   .drawer p { margin-top:12px; font-size:11px; line-height:1.8; }
+  .drawer a { color:inherit; }
   .scrim { position:fixed; inset:0; z-index:59; display:none; background:rgba(0,0,0,.25); }
   body:has(.drawer:target) .scrim { display:block; }
   @media (prefers-reduced-motion: reduce) { .drawer { transition:none; } }
   .pill-mobile { display:none; }
   /* phone layout (Figma "Design mobile option C") */
   @media (max-width:560px) {
-    .hero { min-height:162vw; } /* Figma proportion: less zoom on the photo */
+    .hero { min-height:125vw; background-position:55% center; } /* shorter on phones so the photo zooms out and both shoulders show */
     .hero::before { content:''; position:absolute; left:0; right:0; top:88px; height:1px; background:rgba(255,255,255,.35); z-index:1; }
     .logo { margin-top:42px; }
     .ig { padding:48px 0 32px 16px; }
     .ig-head { padding:0 16px 16px 0; }
     .ig-head .pill { display:none; }
     .ig-feed { gap:2px; min-height:0; }
-    .ig-feed a { flex-basis:41vw; border-radius:4px; overflow:hidden; }
+    .ig-feed a { flex-basis:41vw; aspect-ratio:4/5; border-radius:4px; overflow:hidden; }
     .ig-handle { display:flex; justify-content:center; gap:16px; margin:20px 16px 0 0; font-size:13px; letter-spacing:.06em; }
     .ig-handle img { width:18px; height:18px; }
     .pill-mobile { display:block; width:max-content; margin:20px auto 0; padding:12px 32px; font-size:13px; letter-spacing:.06em; transform:translateX(-8px);
@@ -190,7 +191,7 @@
       </div>
 
       <div class="legal">
-        <a href="#faq">FAQ</a><span>|</span><a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
+        <a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
       </div>
     </div>
   </section>
@@ -212,43 +213,83 @@
         <h2>Company</h2>
         <ul>
           <li><a href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#faq">FAQ</a></li>
           <li><a href="#privacy">Privacy Policy</a></li>
           <li><a href="#terms">Terms &amp; Conditions</a></li>
         </ul>
       </nav>
     </div>
     <div class="foot-legal">
-      <a href="#faq">FAQ</a><span>|</span><a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
+      <a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
     </div>
   </footer>
 
 
   <a class="scrim" href="#" aria-hidden="true" tabindex="-1"></a>
-  <aside class="drawer" id="faq" aria-label="FAQ">
-    <a class="close" href="#" aria-label="Close">×</a>
-    <h2 class="serif">FAQ</h2>
-    <h3>[Question]</h3>
-    <p>[Answer]</p>
-    <h3>[Question]</h3>
-    <p>[Answer]</p>
-  </aside>
   <aside class="drawer" id="privacy" aria-label="Privacy Policy">
     <a class="close" href="#" aria-label="Close">×</a>
     <h2 class="serif">Privacy Policy</h2>
-    <p>[Paste text here]</p>
+    <p><em>Last updated: 1 December 2026</em></p>
+    <h3>Who we are</h3>
+    <p>This website is run by [COMPANY LEGAL NAME] trading as KAHLANI (&ldquo;KAHLANI&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), registered in England and Wales (company number [NUMBER]) at [REGISTERED ADDRESS]. We are the controller of the personal data described in this policy.</p>
+    <p>Questions about this policy or your data: [CONTACT EMAIL].</p>
+    <h3>What we collect</h3>
+    <p>When you join our list: your name, email address, and (if you give it) your phone number, plus which marketing you have agreed to receive (email and/or text).</p>
+    <p>Our email platform also records the date, time and IP address of your sign-up, and whether you open or click our emails, so we can show your consent and improve what we send.</p>
+    <p>When you visit the site: basic technical information such as your IP address, browser and device, which our hosting provider uses to deliver and secure the site.</p>
+    <h3>How and why we use it</h3>
+    <p>To send you news about our launch, pre-orders and releases by email, and by text if you ticked that box. Our lawful basis is your consent, which you can withdraw at any time.</p>
+    <p>To run, secure and improve the website. Our lawful basis is our legitimate interest in operating a safe, working site.</p>
+    <h3>Who we share it with</h3>
+    <p>We do not sell your data. We use trusted service providers who process it on our behalf and only on our instructions:</p>
+    <p><strong>Mailchimp</strong> (Intuit Inc.) stores our mailing list and sends our emails and texts.</p>
+    <p><strong>Shopify</strong> will run our online shop when it opens. We may connect Shopify and Mailchimp so that subscriber and customer details (such as name, email and marketing preferences) are shared between them and kept up to date.</p>
+    <p><strong>Vercel</strong> hosts this website. <strong>Google Fonts</strong> supplies some of the typefaces on the page, and <strong>Behold</strong> displays our Instagram posts; both receive your IP address when the page loads.</p>
+    <p>Some of these providers are based in, or transfer data to, the United States or Canada. Where they do, they protect it with recognised safeguards such as the UK International Data Transfer Addendum or the UK&ndash;US data bridge.</p>
+    <h3>How long we keep it</h3>
+    <p>We keep your details until you unsubscribe or ask us to delete them. If you don&rsquo;t open any of our emails for [24] months, we may remove you from the list. Records of your consent are kept for as long as we need them to show we had it.</p>
+    <h3>Your rights</h3>
+    <p>You can unsubscribe at any time using the link in any email, or by replying STOP to any text.</p>
+    <p>You also have the right to access the personal data we hold about you, to have it corrected or deleted, to restrict or object to how we use it, and to receive a copy in a portable format. To use any of these rights, email [CONTACT EMAIL]. We will respond within one month.</p>
+    <p>If you are unhappy with how we have handled your data, you can complain to the Information Commissioner&rsquo;s Office (ico.org.uk), though we would appreciate the chance to put things right first.</p>
+    <h3>Cookies</h3>
+    <p>This website does not use advertising or analytics cookies. If we add them in future, we will ask for your permission first and update this policy.</p>
+    <h3>Children</h3>
+    <p>Our mailing list is not intended for anyone under 16.</p>
+    <h3>Changes to this policy</h3>
+    <p>We may update this policy, for example when our shop opens on Shopify. The date at the top shows when it last changed, and we will tell subscribers about any significant changes.</p>
   </aside>
   <aside class="drawer" id="terms" aria-label="Terms &amp; Conditions">
     <a class="close" href="#" aria-label="Close">×</a>
     <h2 class="serif">Terms &amp; Conditions</h2>
-    <p>[Paste text here]</p>
+    <p><em>Last updated: 1 December 2026</em></p>
+    <h3>About us</h3>
+    <p>This website is run by [COMPANY LEGAL NAME] trading as KAHLANI, registered in England and Wales (company number [NUMBER]) at [REGISTERED ADDRESS]. Contact: [CONTACT EMAIL].</p>
+    <p>By using this website you agree to these terms. If you do not agree, please do not use the site.</p>
+    <h3>This website</h3>
+    <p>This is a pre-launch page. It tells you about KAHLANI and our upcoming release and lets you join our mailing list. Nothing on this site is an offer to sell, and no products can be bought here yet.</p>
+    <p>Launch dates, product details and prices shown or announced before launch may change.</p>
+    <h3>Pre-orders and purchases</h3>
+    <p>Pre-orders and sales will take place through our online shop, which will run on Shopify. They will be covered by separate terms of sale, which you will be able to read before you buy. Joining the mailing list does not reserve a product or guarantee availability.</p>
+    <h3>Our mailing list</h3>
+    <p>Joining is free and optional. We will only send you marketing you have agreed to, and you can unsubscribe at any time. How we handle your details is explained in our <a href="#privacy">Privacy Policy</a>.</p>
+    <h3>Using the site</h3>
+    <p>Please use the site lawfully. You must not try to interfere with it, gain unauthorised access to it, or use it to send spam or harmful material.</p>
+    <h3>Intellectual property</h3>
+    <p>The KAHLANI name, logo, chain pattern, photography, text and design on this site belong to us or our licensors. You may view and share links to the site for personal use, but you may not copy, reproduce or use them commercially without our written permission.</p>
+    <h3>Links to other sites</h3>
+    <p>The site links to other services such as Instagram. We are not responsible for their content or how they handle your data.</p>
+    <h3>Our liability</h3>
+    <p>We work to keep the site accurate and available, but we cannot promise it will always be uninterrupted or error-free. To the extent the law allows, we are not liable for any loss arising from your use of the site.</p>
+    <p>Nothing in these terms limits our liability for death or personal injury caused by our negligence, for fraud, or for anything else that cannot be limited under English law, and nothing affects your statutory rights as a consumer.</p>
+    <h3>Changes and governing law</h3>
+    <p>We may update these terms from time to time; the date at the top shows the latest version. These terms are governed by the law of England and Wales, and the courts of England and Wales have jurisdiction, although if you live in Scotland or Northern Ireland you may also bring proceedings there.</p>
   </aside>
 
 <script src="kitslake.js"></script>
 <script>
   // sign-up screen: shown instead of the hero while open; chain pattern only runs while it's open
-  // popup stays open under a FAQ/Privacy/Terms panel opened from it, and comes back when the panel closes
-  var lake, prev = '', overlay = document.getElementById('signup'), DRAWER = /^#(faq|privacy|terms)$/;
+  // popup stays open under a Privacy/Terms panel opened from it, and comes back when the panel closes
+  var lake, prev = '', overlay = document.getElementById('signup'), DRAWER = /^#(privacy|terms)$/;
   function syncLake(){
     var h = location.hash;
     if (h === '#signup') overlay.classList.add('keep');
