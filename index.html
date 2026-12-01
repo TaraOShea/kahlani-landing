@@ -118,6 +118,22 @@
   .scrim { position:fixed; inset:0; z-index:59; display:none; background:rgba(0,0,0,.25); }
   body:has(.drawer:target) .scrim { display:block; }
   @media (prefers-reduced-motion: reduce) { .drawer { transition:none; } }
+  .pill-mobile { display:none; }
+  /* phone layout (Figma "Design mobile option C") */
+  @media (max-width:560px) {
+    .hero { min-height:162vw; } /* Figma proportion: less zoom on the photo */
+    .hero::before { content:''; position:absolute; left:0; right:0; top:88px; height:1px; background:rgba(255,255,255,.35); z-index:1; }
+    .logo { margin-top:42px; }
+    .ig { padding:48px 0 32px 16px; }
+    .ig-head { padding:0 16px 16px 0; }
+    .ig-head .pill { display:none; }
+    .ig-feed { gap:2px; min-height:0; }
+    .ig-feed a { flex-basis:41vw; border-radius:4px; overflow:hidden; }
+    .ig-handle { display:flex; justify-content:center; gap:16px; margin:20px 16px 0 0; font-size:13px; letter-spacing:.06em; }
+    .ig-handle img { width:18px; height:18px; }
+    .pill-mobile { display:block; width:max-content; margin:20px auto 0; padding:12px 32px; font-size:13px; letter-spacing:.06em; transform:translateX(-8px);
+      background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  }
 </style>
 </head>
 <body>
@@ -186,6 +202,7 @@
     </div>
     <div class="ig-feed" id="ig-feed"></div>
     <a class="ig-handle" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener"><img src="icon.svg" alt="" />@kahlani.kits<img src="icon.svg" alt="" /></a>
+    <a class="pill pill-mobile" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Join the culture</a>
   </section>
 
   <footer>
