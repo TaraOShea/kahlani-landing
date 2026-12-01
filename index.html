@@ -33,12 +33,16 @@
   }
 
   /* popup */
-  .overlay { position:fixed; inset:0; background:var(--maroon); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
-  .overlay:target, .overlay.keep { display:flex; }
+  /* sign-up / confirmation screen: replaces the hero, strip + footer follow below */
+  .overlay { position:relative; min-height:100vh; background:var(--maroon); display:none; flex-direction:column; align-items:center; padding:0 16px 64px; overflow:hidden; }
+  body.signup .overlay { display:flex; }
+  body.signup .hero { display:none; }
+  .nav-logo { position:relative; z-index:1; margin-bottom:48px; }
+  .overlay .card { margin-block:auto; }
   #lake { position:absolute; inset:0; width:100%; height:100%; }
   .card { position:relative; z-index:1; width:100%; max-width:500px; background:rgba(250,249,247,.9); border-radius:16px; padding:36px 60px 24px; text-align:center; box-shadow:0 30px 80px rgba(0,0,0,.4); }
   .card h1 { font-weight:400; font-size:30px; color:var(--grey); }
-  .card .line { margin-top:16px; color:var(--mid); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+  .card .line { margin-top:16px; color:#393939; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
   .card .blurb { margin-top:16px; color:var(--grey); font-size:13px; line-height:1.7; }
   .card form { margin-top:20px; display:flex; flex-direction:column; gap:4px; text-align:left; }
   .card input {
@@ -48,7 +52,7 @@
   .card input:focus { outline:none; border-color:rgba(63,63,63,.5); }
   .card button {
     margin-top:12px; background:#000; color:#fff; border:0; padding:14px; /* 4px gap + 12px = 16px above */
-    font:11px 'IBM Plex Mono', monospace; letter-spacing:.2em; text-transform:uppercase; cursor:pointer;
+    font:13px/1.5 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
   }
   .card button:hover { opacity:.85; }
   .consents { display:flex; flex-direction:column; gap:8px; padding:8px 0; }
@@ -57,12 +61,14 @@
   .consent a { color:inherit; }
   .card .done-msg, .card.done .form-step { display:none; }
   .card.done .done-msg { display:block; }
-  .mc-name { margin:28px 0 8px; font:64px/1.1 'Monsieur La Doulaise', cursive; color:var(--maroon); }
+  .mc-name { margin:28px 0 8px; font:64px/72px 'Monsieur La Doulaise', cursive; color:var(--maroon); }
   .done-msg .blurb, .done-msg .btn { margin-top:28px; }
+  .done-msg .blurb { color:#393939; }
+  .card .tagline { text-transform:none; }
   .done-msg .btn + .line { margin-top:22px; }
   .mc-error { color:var(--red); font-size:10px; line-height:1.6; }
   .mc-error:empty { display:none; }
-  .card .btn { display:block; margin-top:22px; background:#000; color:#fff; padding:14px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; }
+  .card .btn { display:block; margin-top:22px; background:#000; color:#fff; padding:14px; font:13px/1.5 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; } /* same CTA style as Join the list */
   .card .btn:hover, .card button:disabled { opacity:.85; }
   .close { position:absolute; top:10px; right:16px; color:var(--mid); font-size:20px; text-decoration:none; }
   .close:hover { color:var(--red); }
@@ -114,37 +120,10 @@
     </div>
   </section>
 
-  <section class="ig">
-    <div class="ig-head">
-      <p>KAHLANI + You</p>
-      <a class="pill" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Join the culture</a>
-    </div>
-    <div class="ig-feed" id="ig-feed"></div>
-    <a class="ig-handle" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener"><img src="icon.svg" alt="" />@kahlani.kits<img src="icon.svg" alt="" /></a>
-  </section>
-
-  <footer>
-    <div class="foot">
-      <img class="brand" src="KAHLANI-logotype_off-white.svg" alt="KAHLANI" />
-      <nav aria-label="Company">
-        <h2>Company</h2>
-        <ul>
-          <li><a href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#terms">Terms &amp; Conditions</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-legal">
-      <a href="#faq">FAQ</a><span>|</span><a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
-    </div>
-  </footer>
-
-  <div class="overlay" id="signup">
+  <section class="overlay" id="signup">
     <canvas id="lake" aria-hidden="true"></canvas>
+    <a class="nav-logo" href="#" aria-label="KAHLANI home"><img class="logo" src="KAHLANI-logotype_off-white.svg" alt="KAHLANI" /></a>
     <div class="card">
-      <a class="close" href="#" aria-label="Close">×</a>
       <div class="form-step">
       <h1 class="serif">Coming soon</h1>
       <p class="line">Pre-orders open 1 February, 10am GMT.</p>
@@ -181,14 +160,42 @@
         <p class="mc-name" id="mc-name"></p>
         <p class="blurb">We&rsquo;ll email you before our first release, with pre-order details first if you asked for them.</p>
         <a class="btn" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Follow us on @kahlani.kits</a>
-        <p class="line">Rethinking the tools of our trade.</p>
+        <p class="line tagline">Rethinking the tools of our trade.</p>
       </div>
 
       <div class="legal">
         <a href="#faq">FAQ</a><span>|</span><a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="ig">
+    <div class="ig-head">
+      <p>KAHLANI + You</p>
+      <a class="pill" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Join the culture</a>
+    </div>
+    <div class="ig-feed" id="ig-feed"></div>
+    <a class="ig-handle" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener"><img src="icon.svg" alt="" />@kahlani.kits<img src="icon.svg" alt="" /></a>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <img class="brand" src="KAHLANI-logotype_off-white.svg" alt="KAHLANI" />
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <a href="#faq">FAQ</a><span>|</span><a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
 
   <a class="scrim" href="#" aria-hidden="true" tabindex="-1"></a>
   <aside class="drawer" id="faq" aria-label="FAQ">
@@ -212,7 +219,7 @@
 
 <script src="kitslake.js"></script>
 <script>
-  // chain pattern behind the popup: runs only while the popup is open
+  // sign-up screen: shown instead of the hero while open; chain pattern only runs while it's open
   // popup stays open under a FAQ/Privacy/Terms panel opened from it, and comes back when the panel closes
   var lake, prev = '', overlay = document.getElementById('signup'), DRAWER = /^#(faq|privacy|terms)$/;
   function syncLake(){
@@ -224,6 +231,8 @@
     }
     prev = h;
     var open = overlay.classList.contains('keep');
+    if (open && !document.body.classList.contains('signup')) scrollTo(0, 0);
+    document.body.classList.toggle('signup', open);
     if (open && !lake) lake = new KitsLake(document.getElementById('lake'), { fg:'#000', bg:'#5A1414', reach:'cursor', amount:2.3, links:'fine' });
     if (!open && lake) { lake.destroy(); lake = null; }
   }

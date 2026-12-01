@@ -74,7 +74,7 @@
       if (this.gl) this._initGL(); else this.c2 = canvas.getContext('2d');
 
       const root = document.documentElement;
-      this._move = e => { this.tx = e.clientX; this.ty = e.clientY; if (!this.want && !this.h) { this.mx = this.tx; this.my = this.ty; } this._wake(1); };
+      this._move = e => { const r = this.canvas.getBoundingClientRect(); this.tx = e.clientX - r.left; this.ty = e.clientY - r.top; /* canvas scrolls with the page */ if (!this.want && !this.h) { this.mx = this.tx; this.my = this.ty; } this._wake(1); };
       this._leave = () => this._wake(0);
       this._up = e => { if (e.pointerType !== 'mouse') this._wake(0); };
       this._resize = () => { this.layout(); this.draw(); };
