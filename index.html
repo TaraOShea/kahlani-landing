@@ -15,6 +15,10 @@
   html, body { overflow-x:hidden; } /* off-screen side panels must not widen the page on phones */
   body { font-family:'IBM Plex Mono', monospace; background:var(--maroon); }
   .serif { font-family:'Cardo', Georgia, 'Times New Roman', serif; }
+  /* Cardinal Classic Short — TRIAL font (client preview only, no ':' or curly apostrophe; those fall back to Cardo).
+     Before launch: buy the web licence and swap in the licensed WOFF2 here. */
+  @font-face { font-family:'Cardinal Classic Short'; src:url('fonts/CardinalClassicShort-Regular-Trial.otf') format('opentype'); font-weight:400; font-display:swap; }
+  #count, .card h1 { font-family:'Cardinal Classic Short', 'Cardo', Georgia, serif; }
 
   .hero {
     position:relative; min-height:100vh; display:flex; flex-direction:column;
@@ -74,7 +78,7 @@
   .card .btn { display:block; margin-top:22px; background:#000; color:#fff; padding:14px; font:13px/1.5 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; } /* same CTA style as Join the list */
   .card .btn:hover, .card button:disabled { opacity:.85; }
   .close { position:absolute; top:10px; right:16px; color:var(--mid); font-size:20px; text-decoration:none; }
-  .close:hover { color:var(--red); }
+  .close:hover { color:#CCBEF1; }
   .legal { margin-top:16px; display:flex; gap:12px; justify-content:center; color:var(--mid); font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
   .legal a { color:inherit; text-decoration:none; }
   .legal a:hover { color:var(--red); }
