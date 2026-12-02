@@ -27,15 +27,19 @@
   /* bottom fade so the countdown reads on the photo */
   .hero::after { content:''; position:absolute; inset:auto 0 0; height:45%; background:linear-gradient(to bottom, transparent, rgba(0,0,0,.55)); pointer-events:none; }
   .logo, .bottom { position:relative; z-index:1; }
-  .logo { display:block; margin:48px auto 0; width:220px; height:auto; }
-  .bottom { margin-top:auto; padding:0 40px 64px; }
+  .logo { display:block; margin:32px auto 0; width:220px; height:auto; }
+  .hero::before { content:''; position:absolute; left:0; right:0; top:81px; height:1px; background:rgba(255,255,255,.25); z-index:1; }
+  .bottom { margin-top:auto; padding:0 40px 38px; }
   .label { color:rgba(255,255,255,.9); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
   #count { color:#fff; font-size:72px; letter-spacing:.04em; margin-top:10px; }
   .signup-link {
-    display:inline-block; margin-top:14px; color:#fff; font-size:14px;
-    letter-spacing:.2em; text-decoration:underline; text-decoration-color:#CCBEF1; text-underline-offset:5px;
+    display:inline-block; margin-top:14px; color:#fff; font-size:18px;
+    letter-spacing:.05em; text-decoration:underline; text-decoration-color:#fff; text-underline-offset:5px;
   }
   .signup-link:hover { opacity:.75; }
+  .signup-link:visited, .signup-link:active, .signup-link:focus { color:#fff; } /* no browser blue after clicking */
+  .signup-link { -webkit-tap-highlight-color:transparent; }
+  .signup-link:focus:not(:focus-visible) { outline:none; }
 
   /* popup */
   /* sign-up / confirmation screen: replaces the hero, strip + footer follow below */
@@ -83,32 +87,36 @@
   .legal a { color:inherit; text-decoration:none; }
   .legal a:hover { color:var(--red); }
   /* footer */
-  footer { background:#fff; color:var(--grey); padding:48px 16px 24px; }
-  .foot { display:flex; flex-wrap:wrap; gap:48px 96px; }
-  .foot .brand { width:250px; height:auto; align-self:flex-start; filter:brightness(0); margin-right:max(0px, calc(min(25vw,320px) - 250px)); } /* off-white logo turned black */
-  .foot h2 { font:400 13px 'Cardo', Georgia, serif; color:var(--mid); margin-bottom:14px; }
-  .foot ul { list-style:none; padding:0; }
-  .foot li { margin-top:6px; }
-  footer a { color:var(--grey); font-size:9px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+  footer { background:#f2f2f2; color:var(--grey); padding:48px 16px 24px; }
+  .foot { display:grid; grid-template-columns:372px 306px 1fr; align-items:start; }
+  .foot .brand { width:250px; height:auto; filter:brightness(0); } /* off-white logo turned black */
+  .foot h2 { font:400 18px 'Cardo', Georgia, serif; color:var(--grey); margin-bottom:20px; }
+  .foot ul { list-style:none; padding:0; display:grid; gap:14px; }
+  footer a { color:var(--grey); font-size:12px; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; }
   footer a:hover { color:var(--red); }
-  .foot-legal { margin-top:56px; display:flex; gap:12px; justify-content:flex-end; color:var(--mid); font-size:9px; }
+  .foot-legal { margin-top:96px; display:flex; justify-content:flex-end; align-items:center; }
+  .foot-legal a { padding:10px 24px; }
+  .foot-legal a + a { border-left:1px solid var(--grey); }
   /* KAHLANI + you (instagram) */
-  .ig { position:relative; z-index:1; background:#7d4f55; color:#fff; padding:20px 16px 16px; }
+  .ig { position:relative; z-index:1; background:#825555; color:#fff; padding:32px 0 48px 32px; } /* tiles run off the right edge */
+  /* glass: on the home page the strip overlaps the bottom 20px of the hero photo; only that edge is see-through */
+  body:not(.signup) .hero { padding-bottom:20px; }
+  body:not(.signup) .ig { margin-top:-20px; background:rgba(130,85,85,.5); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); } /* same glass as the sign-up screen */
   /* glass: on the sign-up screen the strip overlaps the chain pattern by 80px so the chains show through its top */
   body.signup .overlay { padding-bottom:144px; }
-  body.signup .ig { margin-top:-80px; background:rgba(125,79,85,.5); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); }
-  .ig-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; }
-  .ig-head p { font-size:24px; letter-spacing:.2em; text-transform:uppercase; }
-  .pill { color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; background:rgba(255,255,255,.2); padding:7px 16px; border-radius:99px; }
-  .pill:hover { background:rgba(255,255,255,.35); }
-  .ig-feed { display:flex; gap:0; overflow-x:auto; scrollbar-width:none; min-height:200px; }
-  .ig-feed a { flex:0 0 min(22vw,320px); aspect-ratio:1; } /* square on desktop, 4:5 on phones (Figma) */
+  body.signup .ig { margin-top:-80px; background:rgba(130,85,85,.5); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); }
+  .ig-head { display:flex; justify-content:space-between; align-items:center; padding:0 32px 48px 0; }
+  .ig-head p { font-size:24px; letter-spacing:.04em; text-transform:uppercase; }
+  .pill { color:#fff; font-size:14px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.5); padding:8px 24px; border-radius:99px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .pill:hover { background:rgba(255,255,255,.45); }
+  .ig-feed { display:flex; gap:1px; overflow-x:auto; scrollbar-width:none; min-height:200px; }
+  .ig-feed a { flex:0 0 min(30vw,450px); aspect-ratio:450/471; } /* Figma desktop tiles 450x471; 4:5 on phones */
   .ig-feed img { width:100%; height:100%; object-fit:cover; display:block; }
   .ig-feed a:hover img { opacity:.85; }
-  @media (max-width:560px) { .card { padding:36px 20px 24px; } #count { font-size:40px; } .logo { width:120px; } .bottom { padding:0 16px 32px; } .label { font-size:10px; } footer { padding:48px 16px 24px; } .foot .brand { margin:0 auto; } .foot-legal { justify-content:center; } .ig-head p { font-size:10px; } .nav-mark { width:120px; } }
+  @media (max-width:560px) { .card { padding:36px 20px 24px; } #count { font-size:40px; } .logo { width:120px; } .bottom { padding:0 16px 32px; } .label { font-size:10px; letter-spacing:.1em; } footer { padding:48px 16px 24px; } .foot { grid-template-columns:1fr; gap:36px; } .foot .brand { margin:0 auto 8px; } .foot-legal { justify-content:center; margin-top:80px; } .foot-legal a { padding:2px 8px; color:var(--mid); } .ig-head p { font-size:10px; } .nav-mark { width:120px; } }
   @media (max-width:700px) { .ig-feed a { flex-basis:45vw; } }
-  .ig-handle img { width:14px; height:14px; }
-  .ig-handle { display:inline-flex; align-items:center; gap:8px; margin-top:14px; color:#fff; font-size:9px; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
+  .ig-handle img { width:24px; height:24px; }
+  .ig-handle { display:inline-flex; align-items:center; gap:16px; margin-top:22px; color:#fff; font-size:14px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; }
   /* slide-out panels: Privacy / Terms */
   .drawer { position:fixed; top:0; right:0; height:100%; width:min(440px,100%); background:#fff; color:var(--grey); padding:56px 40px 40px; overflow-y:auto; z-index:60; box-shadow:-20px 0 60px rgba(0,0,0,.25); transform:translateX(100%); visibility:hidden; transition:transform .4s ease, visibility .4s; }
   .drawer:target { transform:none; visibility:visible; }
@@ -122,18 +130,18 @@
   .pill-mobile { display:none; }
   /* phone layout (Figma "Design mobile option C") */
   @media (max-width:560px) {
-    .hero { min-height:125vw; background-position:55% center; } /* shorter on phones so the photo zooms out and both shoulders show */
-    .hero::before { content:''; position:absolute; left:0; right:0; top:88px; height:1px; background:rgba(255,255,255,.35); z-index:1; }
+    .hero { min-height:135vw; background-position:55% center; } /* shorter on phones so the photo zooms out and both shoulders show */
+    .hero::before { top:88px; }
     .logo { margin-top:42px; }
-    .ig { padding:48px 0 32px 16px; }
-    .ig-head { padding:0 16px 16px 0; }
+    .ig { padding:40px 0 24px 16px; background:#724545; }
+    .ig-head { padding:0 16px 24px 0; }
     .ig-head .pill { display:none; }
     .ig-feed { gap:2px; min-height:0; }
-    .ig-feed a { flex-basis:41vw; aspect-ratio:4/5; border-radius:4px; overflow:hidden; }
-    .ig-handle { display:flex; justify-content:center; gap:16px; margin:20px 16px 0 0; font-size:13px; letter-spacing:.06em; }
-    .ig-handle img { width:18px; height:18px; }
-    .pill-mobile { display:block; width:max-content; margin:20px auto 0; padding:12px 32px; font-size:13px; letter-spacing:.06em; transform:translateX(-8px);
-      background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+    .ig-feed a { flex-basis:41vw; aspect-ratio:4/5; border-radius:2px; overflow:hidden; }
+    .ig-handle { display:flex; justify-content:center; gap:16px; margin:24px 16px 0 0; font-size:16px; letter-spacing:.06em; text-shadow:0 0 6px rgba(255,255,255,.6); }
+    .ig-handle img { width:24px; height:24px; }
+    .pill-mobile { display:block; width:max-content; margin:16px auto 0; padding:8px 24px; font-size:16px; letter-spacing:.06em; transform:translateX(-8px); text-shadow:0 0 6px rgba(255,255,255,.6);
+      background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.4); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   }
 </style>
 </head>
@@ -209,24 +217,31 @@
   <footer>
     <div class="foot">
       <img class="brand" src="KAHLANI-logotype_off-white.svg" alt="KAHLANI" />
+      <nav aria-label="Discover">
+        <h2>Discover</h2>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#signup">Join the club</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Company">
         <h2>Company</h2>
         <ul>
           <li><a href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#terms">Terms &amp; Conditions</a></li>
+          <li><a href="TIKTOK_URL" target="_blank" rel="noopener">TikTok</a></li><!-- TODO: TikTok profile URL -->
+          <li><a href="mailto:CONTACT_EMAIL">Contact</a></li><!-- TODO: contact email -->
         </ul>
       </nav>
     </div>
     <div class="foot-legal">
-      <a href="#privacy">Privacy Policy</a><span>|</span><a href="#terms">Terms &amp; Conditions</a>
+      <a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a>
     </div>
   </footer>
 
 
-  <a class="scrim" href="#" aria-hidden="true" tabindex="-1"></a>
+  <a class="scrim" href="#close" aria-hidden="true" tabindex="-1"></a><!-- #close matches nothing, so closing a panel keeps your scroll position -->
   <aside class="drawer" id="privacy" aria-label="Privacy Policy">
-    <a class="close" href="#" aria-label="Close">×</a>
+    <a class="close" href="#close" aria-label="Close">×</a>
     <h2 class="serif">Privacy Policy</h2>
     <p><em>Last updated: 1 December 2026</em></p>
     <h3>Who we are</h3>
@@ -259,7 +274,7 @@
     <p>We may update this policy, for example when our shop opens on Shopify. The date at the top shows when it last changed, and we will tell subscribers about any significant changes.</p>
   </aside>
   <aside class="drawer" id="terms" aria-label="Terms &amp; Conditions">
-    <a class="close" href="#" aria-label="Close">×</a>
+    <a class="close" href="#close" aria-label="Close">×</a>
     <h2 class="serif">Terms &amp; Conditions</h2>
     <p><em>Last updated: 1 December 2026</em></p>
     <h3>About us</h3>
@@ -310,7 +325,7 @@
   var FEED_URL = 'FEED_URL';
   if (FEED_URL.indexOf('https://') === 0) fetch(FEED_URL).then(function(r){ return r.json(); }).then(function(data){
     var box = document.getElementById('ig-feed');
-    (data.posts || data).slice(0, 8).forEach(function(p){
+    (data.posts || data).slice(0, 6).forEach(function(p){
       var src = p.sizes && p.sizes.medium ? p.sizes.medium.mediaUrl : (p.mediaType === 'VIDEO' ? p.thumbnailUrl : p.mediaUrl);
       if (!src) return;
       var a = document.createElement('a'), img = document.createElement('img');
@@ -321,7 +336,7 @@
   }).catch(function(){});
   else { // ponytail: placeholder posts (crops of hero.jpg) so the strip can be checked; disappear once FEED_URL is set
     var box = document.getElementById('ig-feed');
-    ['50% 20%','30% 60%','70% 40%','50% 80%','20% 30%','80% 70%','40% 50%','60% 10%'].forEach(function(pos){
+    ['50% 20%','30% 60%','70% 40%','50% 80%','20% 30%','80% 70%'].forEach(function(pos){
       var a = document.createElement('a'), img = document.createElement('img');
       a.href = 'https://www.instagram.com/kahlani.kits/'; a.target = '_blank'; a.rel = 'noopener';
       img.src = 'hero.jpg'; img.alt = 'Placeholder post'; img.style.objectPosition = pos;
