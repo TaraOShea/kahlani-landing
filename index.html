@@ -21,6 +21,7 @@
   #count, .card h1 { font-family:'Cardinal Classic Short', 'Cardo', Georgia, serif; }
 
   .hero {
+    cursor:pointer; /* whole hero opens sign-up */
     position:relative; z-index:1; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
     background:var(--maroon) url('hero.jpg') center/cover no-repeat;
   }
@@ -161,7 +162,7 @@
     <div class="card">
       <div class="form-step">
       <h1 class="serif">Coming soon</h1>
-      <p class="line">Pre-orders open 1 February, 10am GMT.</p>
+      <p class="line">Pre-orders open 15 February, 12pm GMT.</p>
       <p class="blurb">Join the list for exclusive early access to our first release.</p>
 
       <!-- Mailchimp: sent in the background by the script at the bottom, so visitors stay on the page -->
@@ -191,7 +192,7 @@
 
       <div class="done-msg" aria-live="polite">
         <h1 class="serif">You&rsquo;re on the list</h1>
-        <p class="line">Pre-orders open 1 February, 10am GMT.</p>
+        <p class="line">Pre-orders open 15 February, 12pm GMT.</p>
         <p class="mc-name" id="mc-name"></p>
         <p class="blurb">We&rsquo;ll email you before our first release, with pre-order details first if you asked for them.</p>
         <a class="btn" href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Follow us on @kahlani.kits</a>
@@ -347,6 +348,9 @@
   }
 
   // Mailchimp sign-up without leaving the page (their JSONP endpoint: /post-json?…&c=callback)
+  // whole hero opens the sign-up screen (a swipe still scrolls; the Sign up link stays the real link for keyboards/screen readers)
+  document.querySelector('.hero').addEventListener('click', function(e){ if (!e.target.closest('a')) location.hash = 'signup'; });
+
   var form = document.querySelector('#signup form');
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -368,7 +372,7 @@
   });
 
   // ---- CONFIG: launch date (GMT) ----
-  var LAUNCH = '2027-02-01T10:00:00Z';
+  var LAUNCH = '2027-02-15T12:00:00Z';
 
   var el = document.getElementById('count');
   function pad(n){ return String(n).padStart(2,'0'); }
