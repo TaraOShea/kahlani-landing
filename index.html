@@ -324,7 +324,7 @@
   addEventListener('hashchange', syncLake); syncLake();
 
   // ---- CONFIG: Instagram feed (Behold.so → your feed → JSON feed URL, looks like https://feeds.behold.so/XXXX) ----
-  var FEED_URL = 'FEED_URL';
+  var FEED_URL = 'https://feeds.behold.so/5u0LIEtIsJ7bgNDlI4UB';
   if (FEED_URL.indexOf('https://') === 0) fetch(FEED_URL).then(function(r){ return r.json(); }).then(function(data){
     var box = document.getElementById('ig-feed');
     (data.posts || data).slice(0, 6).forEach(function(p){
