@@ -100,10 +100,10 @@
   .foot-legal a { padding:10px 24px; }
   .foot-legal a + a { border-left:1px solid var(--grey); }
   /* KAHLANI + you (instagram) */
-  .ig { position:relative; z-index:1; background:#825555; color:#fff; padding:32px 0 48px 32px; } /* tiles run off the right edge */
+  .ig { margin-top:30px; position:relative; z-index:1; border: 1px solid rgba(255, 255, 255, 0.3); background:#825555; color:#fff; padding:32px 0 48px 32px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); } /* tiles run off the right edge */
   /* glass: on the home page the strip overlaps the bottom 20px of the hero photo; only that edge is see-through */
   body:not(.signup) .hero { padding-bottom:20px; }
-  body:not(.signup) .ig { margin-top:-20px; background:rgba(130,85,85,.5); } /* glass: half see-through, chains run behind */
+  body:not(.signup) .ig { background:rgba(130,85,85,.5); } /* glass: half see-through, chains run behind */
   /* glass strip on the sign-up screen: the chains run behind it */
   body.signup .ig { background:rgba(130,85,85,.5); }
   .ig-head { display:flex; justify-content:space-between; align-items:center; padding:0 32px 48px 0; }
@@ -223,13 +223,14 @@
         <h2>Discover</h2>
         <ul>
           <li><a href="#">Home</a></li>
-          <li><a href="#signup">Join the club</a></li>
+          <li><a href="#signup">Subscribe</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
         <h2>Company</h2>
         <ul>
           <li><a href="https://www.instagram.com/kahlani.kits/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@Kahlani.kits" target="_blank" rel="noopener">TikTok</a></li>
           <li><a href="mailto:hello.kahlani.co@gmail.com">Contact</a></li>
         </ul>
       </nav>
